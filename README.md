@@ -9,7 +9,7 @@ Sistema de gestión de vehículos implementado en **Django**, **Laravel** y **Od
 ## Proyectos
 
 - **[Python (Django)](./python_test/README.md)**
-- **[PHP (Laravel)](./php_test/README.MD)**
+- **[PHP (Laravel)](./php_test/README.md)**
 - **[Odoo v18](./odoo_module/README.md)**
 
 ## Requisitos
