@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_gestion_vehiculos_marca_user,access.gestion.vehiculos.marca.user,model_gestion_vehiculos_marca,base.group_user,1,1,1,1
+access_gestion_vehiculos_persona_user,access.gestion.vehiculos.persona.user,model_gestion_vehiculos_persona,base.group_user,1,1,1,1
+access_gestion_vehiculos_vehiculo_user,access.gestion.vehiculos.vehiculo.user,model_gestion_vehiculos_vehiculo,base.group_user,1,1,1,1

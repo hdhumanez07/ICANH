@@ -1,0 +1,807 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API de Gestión de Vehículos - ICANH",
+        "description": "API REST para la gestión de vehículos, marcas y propietarios",
+        "contact": {
+            "name": "ICANH",
+            "email": "admin@icanh.gov.co"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8080",
+            "description": "Servidor de desarrollo"
+        }
+    ],
+    "paths": {
+        "/api/marcas": {
+            "get": {
+                "tags": [
+                    "Marcas"
+                ],
+                "summary": "Listar todas las marcas",
+                "operationId": "getMarcas",
+                "responses": {
+                    "200": {
+                        "description": "Lista de marcas exitosa"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Marcas"
+                ],
+                "summary": "Crear una nueva marca",
+                "description": "Crear nueva marca de vehículo",
+                "operationId": "afdec197814774c5c39c85f5b91d8bd2",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nombre_marca",
+                                    "pais"
+                                ],
+                                "properties": {
+                                    "nombre_marca": {
+                                        "type": "string",
+                                        "example": "Honda"
+                                    },
+                                    "pais": {
+                                        "type": "string",
+                                        "example": "Japón"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Marca creada exitosamente",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "nombre_marca": {
+                                                    "type": "string",
+                                                    "example": "Honda"
+                                                },
+                                                "pais": {
+                                                    "type": "string",
+                                                    "example": "Japón"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                }
+            }
+        },
+        "/api/marcas/{id}": {
+            "get": {
+                "tags": [
+                    "Marcas"
+                ],
+                "summary": "Obtener una marca específica",
+                "description": "Mostrar una marca de vehículo específica",
+                "operationId": "48a6cf87725e8417b5f4e40a746a0342",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la marca",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Marca encontrada",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "nombre_marca": {
+                                                    "type": "string",
+                                                    "example": "Toyota"
+                                                },
+                                                "pais": {
+                                                    "type": "string",
+                                                    "example": "Japón"
+                                                },
+                                                "vehiculos": {
+                                                    "type": "array",
+                                                    "items": {}
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Marca no encontrada"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Marcas"
+                ],
+                "summary": "Actualizar una marca",
+                "description": "Actualizar una marca de vehículo existente",
+                "operationId": "66a4c200740d8c0d9cc2163efd60fa09",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la marca",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "nombre_marca": {
+                                        "type": "string",
+                                        "example": "Toyota Motor"
+                                    },
+                                    "pais": {
+                                        "type": "string",
+                                        "example": "Japón"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Marca actualizada exitosamente"
+                    },
+                    "404": {
+                        "description": "Marca no encontrada"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Marcas"
+                ],
+                "summary": "Eliminar una marca",
+                "description": "Eliminar una marca de vehículo",
+                "operationId": "e6e25b8ef5e7ba49d2f483b30e370419",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la marca",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Marca eliminada exitosamente"
+                    },
+                    "404": {
+                        "description": "Marca no encontrada"
+                    }
+                }
+            }
+        },
+        "/api/personas": {
+            "get": {
+                "tags": [
+                    "Personas"
+                ],
+                "summary": "Listar todas las personas",
+                "description": "Display a listing of the resource.",
+                "operationId": "19153d93fbbf375afea8d2a21f70831b",
+                "responses": {
+                    "200": {
+                        "description": "Lista de personas exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
+                                                    "nombre": {
+                                                        "type": "string",
+                                                        "example": "Juan Pérez"
+                                                    },
+                                                    "cedula": {
+                                                        "type": "string",
+                                                        "example": "1234567890"
+                                                    },
+                                                    "vehiculos": {
+                                                        "type": "array",
+                                                        "items": {}
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Personas"
+                ],
+                "summary": "Crear una nueva persona",
+                "description": "Store a newly created resource in storage.",
+                "operationId": "b76ce2b01c2e821292fac2c4cddb74ee",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nombre",
+                                    "cedula"
+                                ],
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "example": "María González"
+                                    },
+                                    "cedula": {
+                                        "type": "string",
+                                        "example": "9876543210"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Persona creada exitosamente"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                }
+            }
+        },
+        "/api/personas/{id}": {
+            "get": {
+                "tags": [
+                    "Personas"
+                ],
+                "summary": "Obtener una persona específica",
+                "description": "Display the specified resource.",
+                "operationId": "9ae93a77b50e534e16e3a4aded57564d",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la persona",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Persona encontrada"
+                    },
+                    "404": {
+                        "description": "Persona no encontrada"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Personas"
+                ],
+                "summary": "Actualizar una persona",
+                "description": "Update the specified resource in storage.",
+                "operationId": "a4370a9476fe98f54efa656fbddd395b",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la persona",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "example": "María González"
+                                    },
+                                    "cedula": {
+                                        "type": "string",
+                                        "example": "9876543210"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Persona actualizada exitosamente"
+                    },
+                    "404": {
+                        "description": "Persona no encontrada"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Personas"
+                ],
+                "summary": "Eliminar una persona",
+                "description": "Remove the specified resource from storage.",
+                "operationId": "65acb26d6a487dcc8cb74f199a297fe0",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la persona",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Persona eliminada exitosamente"
+                    },
+                    "404": {
+                        "description": "Persona no encontrada"
+                    }
+                }
+            }
+        },
+        "/api/personas/{id}/vehiculos": {
+            "get": {
+                "tags": [
+                    "Personas"
+                ],
+                "summary": "Obtener vehículos de una persona",
+                "description": "Get all vehicles owned by a person.",
+                "operationId": "d6d8e49339a4a0393c50865a60b3f053",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la persona",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lista de vehículos de la persona"
+                    },
+                    "404": {
+                        "description": "Persona no encontrada"
+                    }
+                }
+            }
+        },
+        "/api/vehiculos": {
+            "get": {
+                "tags": [
+                    "Vehículos"
+                ],
+                "summary": "Listar todos los vehículos",
+                "description": "Display a listing of the resource.",
+                "operationId": "b912521b0e41dec60b1fd4d98a0e06fe",
+                "responses": {
+                    "200": {
+                        "description": "Lista de vehículos exitosa",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer",
+                                                        "example": 1
+                                                    },
+                                                    "modelo": {
+                                                        "type": "string",
+                                                        "example": "Corolla"
+                                                    },
+                                                    "color": {
+                                                        "type": "string",
+                                                        "example": "Rojo"
+                                                    },
+                                                    "numero_puertas": {
+                                                        "type": "integer",
+                                                        "example": 4
+                                                    },
+                                                    "marca": {
+                                                        "type": "object"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Vehículos"
+                ],
+                "summary": "Crear un nuevo vehículo",
+                "description": "Store a newly created resource in storage.",
+                "operationId": "20a2f18df869f0d5e7d5ddce18285c29",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "marca_id",
+                                    "modelo",
+                                    "color",
+                                    "numero_puertas"
+                                ],
+                                "properties": {
+                                    "marca_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "modelo": {
+                                        "type": "string",
+                                        "example": "Camry"
+                                    },
+                                    "color": {
+                                        "type": "string",
+                                        "example": "Azul"
+                                    },
+                                    "numero_puertas": {
+                                        "type": "integer",
+                                        "example": 4
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Vehículo creado exitosamente"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                }
+            }
+        },
+        "/api/vehiculos/{id}": {
+            "get": {
+                "tags": [
+                    "Vehículos"
+                ],
+                "summary": "Obtener un vehículo específico",
+                "description": "Display the specified resource.",
+                "operationId": "e7cea4106c3b515e1fd8f8fc20a01096",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID del vehículo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Vehículo encontrado"
+                    },
+                    "404": {
+                        "description": "Vehículo no encontrado"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Vehículos"
+                ],
+                "summary": "Actualizar un vehículo",
+                "description": "Update the specified resource in storage.",
+                "operationId": "96084827a5107cad2b7ea8faa4eaf765",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID del vehículo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "marca_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "modelo": {
+                                        "type": "string",
+                                        "example": "Camry"
+                                    },
+                                    "color": {
+                                        "type": "string",
+                                        "example": "Negro"
+                                    },
+                                    "numero_puertas": {
+                                        "type": "integer",
+                                        "example": 4
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Vehículo actualizado exitosamente"
+                    },
+                    "404": {
+                        "description": "Vehículo no encontrado"
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Vehículos"
+                ],
+                "summary": "Eliminar un vehículo",
+                "description": "Remove the specified resource from storage.",
+                "operationId": "9b11c434f19fa00c1d0b5d3fc9ca526e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID del vehículo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Vehículo eliminado exitosamente"
+                    },
+                    "404": {
+                        "description": "Vehículo no encontrado"
+                    }
+                }
+            }
+        },
+        "/api/vehiculos/{id}/propietarios": {
+            "get": {
+                "tags": [
+                    "Vehículos"
+                ],
+                "summary": "Obtener propietarios de un vehículo",
+                "description": "Get all owners of a vehicle.",
+                "operationId": "bc0712fa13547fc6ff177c573282ee71",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID del vehículo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lista de propietarios"
+                    },
+                    "404": {
+                        "description": "Vehículo no encontrado"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Vehículos"
+                ],
+                "summary": "Agregar propietario a un vehículo",
+                "description": "Attach an owner to a vehicle.",
+                "operationId": "2a556ba814f5335f32ccc212e3ecd08c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID del vehículo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "persona_id"
+                                ],
+                                "properties": {
+                                    "persona_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Propietario agregado exitosamente"
+                    },
+                    "400": {
+                        "description": "La persona ya es propietaria"
+                    },
+                    "404": {
+                        "description": "Vehículo o persona no encontrado"
+                    }
+                }
+            }
+        },
+        "/api/vehiculos/{vehiculo}/propietarios/{persona}": {
+            "delete": {
+                "tags": [
+                    "Vehículos"
+                ],
+                "summary": "Eliminar propietario de un vehículo",
+                "description": "Detach an owner from a vehicle.",
+                "operationId": "6f1e42195c4331051f5f6d975200a40c",
+                "parameters": [
+                    {
+                        "name": "vehiculo",
+                        "in": "path",
+                        "description": "ID del vehículo",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "persona",
+                        "in": "path",
+                        "description": "ID de la persona",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Propietario eliminado exitosamente"
+                    },
+                    "422": {
+                        "description": "La persona no es propietaria"
+                    },
+                    "404": {
+                        "description": "Vehículo o persona no encontrado"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Marcas",
+            "description": "Operaciones sobre marcas de vehículos"
+        },
+        {
+            "name": "Personas",
+            "description": "Operaciones sobre personas (propietarios)"
+        },
+        {
+            "name": "Vehículos",
+            "description": "Operaciones sobre vehículos"
+        }
+    ]
+}

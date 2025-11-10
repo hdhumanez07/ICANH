@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vista List (Lista) -->
+        <record id="view_persona_tree" model="ir.ui.view">
+            <field name="name">gestion.vehiculos.persona.list</field>
+            <field name="model">gestion.vehiculos.persona</field>
+            <field name="arch" type="xml">
+                <list string="Personas">
+                    <field name="nombre"/>
+                    <field name="cedula"/>
+                    <field name="vehiculo_count" string="Vehículos"/>
+                    <field name="create_date" string="Fecha de Creación"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Vista Form (Formulario) -->
+        <record id="view_persona_form" model="ir.ui.view">
+            <field name="name">gestion.vehiculos.persona.form</field>
+            <field name="model">gestion.vehiculos.persona</field>
+            <field name="arch" type="xml">
+                <form string="Persona">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="nombre" placeholder="Nombre completo"/>
+                                <field name="cedula" placeholder="Número de cédula"/>
+                            </group>
+                            <group>
+                                <field name="vehiculo_count" string="Total de Vehículos" readonly="1"/>
+                                <field name="create_date" readonly="1"/>
+                                <field name="write_date" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Vehículos" name="vehiculos">
+                                <field name="vehiculo_ids">
+                                    <list>
+                                        <field name="marca_nombre" string="Marca"/>
+                                        <field name="modelo"/>
+                                        <field name="color"/>
+                                        <field name="numero_puertas"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vista Search (Búsqueda y Filtros) -->
+        <record id="view_persona_search" model="ir.ui.view">
+            <field name="name">gestion.vehiculos.persona.search</field>
+            <field name="model">gestion.vehiculos.persona</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Personas">
+                    <field name="nombre"/>
+                    <field name="cedula"/>
+                    <filter name="filter_con_vehiculos" string="Con Vehículos" domain="[('vehiculo_count', '>', 0)]"/>
+                    <filter name="filter_sin_vehiculos" string="Sin Vehículos" domain="[('vehiculo_count', '=', 0)]"/>
+                </search>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vista List (Lista) -->
+        <record id="view_vehiculo_tree" model="ir.ui.view">
+            <field name="name">gestion.vehiculos.vehiculo.list</field>
+            <field name="model">gestion.vehiculos.vehiculo</field>
+            <field name="arch" type="xml">
+                <list string="Vehículos">
+                    <field name="marca_nombre" string="Marca"/>
+                    <field name="modelo"/>
+                    <field name="color"/>
+                    <field name="numero_puertas"/>
+                    <field name="propietario_count" string="Propietarios"/>
+                    <field name="create_date" string="Fecha de Creación"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Vista Form (Formulario) -->
+        <record id="view_vehiculo_form" model="ir.ui.view">
+            <field name="name">gestion.vehiculos.vehiculo.form</field>
+            <field name="model">gestion.vehiculos.vehiculo</field>
+            <field name="arch" type="xml">
+                <form string="Vehículo">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="marca_id" options="{'no_create': True}"/>
+                                <field name="modelo" placeholder="Ej: Corolla 2024, Civic Si"/>
+                            </group>
+                            <group>
+                                <field name="numero_puertas"/>
+                                <field name="color" placeholder="Ej: Blanco, Negro, Rojo"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="propietario_count" string="Total de Propietarios" readonly="1"/>
+                                <field name="create_date" readonly="1"/>
+                                <field name="write_date" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Propietarios" name="propietarios">
+                                <field name="propietario_ids">
+                                    <list>
+                                        <field name="nombre"/>
+                                        <field name="cedula"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vista Kanban -->
+        <record id="view_vehiculo_kanban" model="ir.ui.view">
+            <field name="name">gestion.vehiculos.vehiculo.kanban</field>
+            <field name="model">gestion.vehiculos.vehiculo</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="id"/>
+                    <field name="modelo"/>
+                    <field name="marca_nombre"/>
+                    <field name="color"/>
+                    <field name="numero_puertas"/>
+                    <field name="propietario_count"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="oe_kanban_content">
+                                    <div class="oe_kanban_card">
+                                        <strong><field name="marca_nombre"/> <field name="modelo"/></strong>
+                                        <div>
+                                            <span>Color: <field name="color"/></span>
+                                        </div>
+                                        <div>
+                                            <span>Puertas: <field name="numero_puertas"/></span>
+                                        </div>
+                                        <div>
+                                            <span>Propietarios: <field name="propietario_count"/></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Vista Search (Búsqueda y Filtros) -->
+        <record id="view_vehiculo_search" model="ir.ui.view">
+            <field name="name">gestion.vehiculos.vehiculo.search</field>
+            <field name="model">gestion.vehiculos.vehiculo</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Vehículos">
+                    <field name="modelo"/>
+                    <field name="marca_nombre"/>
+                    <field name="color"/>
+                    <filter name="filter_con_propietarios" string="Con Propietarios" domain="[('propietario_count', '>', 0)]"/>
+                    <filter name="filter_sin_propietarios" string="Sin Propietarios" domain="[('propietario_count', '=', 0)]"/>
+                    <filter name="filter_2_puertas" string="2 Puertas" domain="[('numero_puertas', '=', 2)]"/>
+                    <filter name="filter_4_puertas" string="4 Puertas" domain="[('numero_puertas', '=', 4)]"/>
+                    <group expand="0" string="Agrupar por">
+                        <filter name="group_marca" string="Marca" context="{'group_by': 'marca_id'}"/>
+                        <filter name="group_color" string="Color" context="{'group_by': 'color'}"/>
+                        <filter name="group_puertas" string="Número de Puertas" context="{'group_by': 'numero_puertas'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+    </data>
+</odoo>

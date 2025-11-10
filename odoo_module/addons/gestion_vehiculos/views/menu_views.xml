@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Acciones (deben definirse ANTES de los menús que las referencian) -->
+        
+        <!-- Acción para Marcas -->
+        <record id="action_marca_vehiculo" model="ir.actions.act_window">
+            <field name="name">Marcas de Vehículos</field>
+            <field name="res_model">gestion.vehiculos.marca</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Crear una nueva marca de vehículo
+                </p>
+                <p>
+                    Gestiona las marcas de vehículos con su país de origen.
+                </p>
+            </field>
+        </record>
+
+        <!-- Acción para Personas -->
+        <record id="action_persona" model="ir.actions.act_window">
+            <field name="name">Personas</field>
+            <field name="res_model">gestion.vehiculos.persona</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Registrar una nueva persona
+                </p>
+                <p>
+                    Gestiona las personas que pueden ser propietarias de vehículos.
+                </p>
+            </field>
+        </record>
+
+        <!-- Acción para Vehículos -->
+        <record id="action_vehiculo" model="ir.actions.act_window">
+            <field name="name">Vehículos</field>
+            <field name="res_model">gestion.vehiculos.vehiculo</field>
+            <field name="view_mode">list,form,kanban</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Crear un nuevo vehículo
+                </p>
+                <p>
+                    Gestiona los vehículos con sus características y propietarios.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menús (se definen después de las acciones) -->
+        
+        <!-- Menú Principal -->
+        <menuitem id="menu_gestion_vehiculos_root"
+                  name="Gestión de Vehículos"
+                  sequence="10"
+                  web_icon="gestion_vehiculos,static/description/icon.png"/>
+
+        <!-- Submenús -->
+        <menuitem id="menu_gestion_vehiculos_marcas"
+                  name="Marcas de Vehículos"
+                  parent="menu_gestion_vehiculos_root"
+                  action="action_marca_vehiculo"
+                  sequence="10"/>
+
+        <menuitem id="menu_gestion_vehiculos_personas"
+                  name="Personas"
+                  parent="menu_gestion_vehiculos_root"
+                  action="action_persona"
+                  sequence="20"/>
+
+        <menuitem id="menu_gestion_vehiculos_vehiculos"
+                  name="Vehículos"
+                  parent="menu_gestion_vehiculos_root"
+                  action="action_vehiculo"
+                  sequence="30"/>
+    </data>
+</odoo>

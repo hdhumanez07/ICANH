@@ -1,0 +1,93 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: django_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_123
+      MYSQL_DATABASE: vehiculos_db
+      MYSQL_USER: django_user
+      MYSQL_PASSWORD: django_pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - django_network
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "localhost",
+          "-u",
+          "root",
+          "-proot_123",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: django_phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: root_123
+      UPLOAD_LIMIT: 100M
+    ports:
+      - "8091:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - django_network
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: django_web
+    command: sh -c "sleep 10 && python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - ./src:/app
+    ports:
+      - "8001:8000"
+    environment:
+      - DEBUG=True
+      - DB_NAME=vehiculos_db
+      - DB_USER=django_user
+      - DB_PASSWORD=django_pass
+      - DB_HOST=db
+      - DB_PORT=3306
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - django_network
+
+  vite:
+    image: node:20-alpine
+    container_name: django_vite
+    working_dir: /app
+    command: sh -c "npm install && npm run dev"
+    volumes:
+      - ./src:/app
+    ports:
+      - "5174:5173"
+    environment:
+      - NODE_ENV=development
+    networks:
+      - django_network
+
+networks:
+  django_network:
+    driver: bridge
+
+volumes:
+  mysql_data:

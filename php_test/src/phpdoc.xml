@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<phpdocumentor
+    configVersion="3"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="https://www.phpdoc.org"
+    xsi:noNamespaceSchemaLocation="https://docs.phpdoc.org/latest/phpdoc.xsd"
+>
+    <title>Sistema de Gestión de Vehículos - Documentación API</title>
+    <paths>
+        <output>docs/api</output>
+    </paths>
+    <version number="1.0.0">
+        <folder>latest</folder>
+        <api>
+            <source dsn=".">
+                <path>app/Models</path>
+                <path>app/Http/Controllers</path>
+                <path>app/Http/Resources</path>
+                <path>app/Http/Requests</path>
+            </source>
+            <output>.</output>
+            <ignore hidden="true" symlinks="true">
+                <path>vendor/**/*</path>
+                <path>storage/**/*</path>
+                <path>bootstrap/cache/**/*</path>
+                <path>node_modules/**/*</path>
+            </ignore>
+            <extensions>
+                <extension>php</extension>
+            </extensions>
+            <markers>
+                <marker>TODO</marker>
+                <marker>FIXME</marker>
+            </markers>
+        </api>
+    </version>
+    <setting name="graphs.enabled" value="true"/>
+    <setting name="graphs.format" value="svg"/>
+</phpdocumentor>
